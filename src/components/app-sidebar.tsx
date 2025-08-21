@@ -12,6 +12,7 @@ import {
   CalendarPlus,
   Sparkles,
   MessageSquare,
+  Info,
 } from 'lucide-react';
 import Link from 'next/link';
 import { useSidebar } from '@/hooks/use-sidebar-context-only';
@@ -31,6 +32,11 @@ const links = [
     href: '/suggestions',
     label: 'Sugerencias IA',
     icon: <Sparkles />,
+  },
+    {
+    href: '/about',
+    label: 'Sobre PROMOVAR',
+    icon: <Info />,
   },
   {
     href: '/feedback',
@@ -73,3 +79,5 @@ export function AppSidebar() {
     </>
   );
 }
+
+    
