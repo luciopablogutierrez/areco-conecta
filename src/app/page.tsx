@@ -1,13 +1,5 @@
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import {
   Bus,
   MapPin,
@@ -18,6 +10,7 @@ import {
   MessageSquare,
   Target,
   Rocket,
+  ArrowRight,
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -42,24 +35,6 @@ const routes = [
     frequency: '1 Frecuencia Diaria',
     icon: <Bus className="h-8 w-8 text-primary" />,
   },
-];
-
-const financialData = [
-    { concept: 'Pago a conductores', quantity: 3, unitCost: '150,000', total: '450,000' },
-    { concept: 'Compensación propietario', quantity: 3, unitCost: '50,000', total: '150,000' },
-    { concept: 'Servicio puerta a puerta', quantity: '1 turno diario', unitCost: '30,000', total: '30,000' },
-    { concept: 'Traslado nocturno Giles', quantity: '1 viaje diario', unitCost: '40,000', total: '40,000' },
-    { concept: 'Sistema de reservas', quantity: '-', unitCost: '8,000', total: '8,000' },
-    { concept: 'Evaluación y monitoreo', quantity: '-', unitCost: '20,000', total: '20,000' },
-];
-
-const implementationTimeline = [
-    { month: 1, task: 'Diseño del contrato PPP, definición de estándares y presupuesto.' },
-    { month: 2, task: 'Selección de combis y conductores, diseño del sistema de reservas.' },
-    { month: 3, task: 'Capacitación de choferes y prueba piloto del sistema.' },
-    { month: 4, task: 'Lanzamiento del piloto con rutas fijas y servicio puerta a puerta.' },
-    { month: 5, task: 'Ajustes del sistema según demanda y feedback de usuarios.' },
-    { month: 6, task: 'Evaluación final y decisión de ampliación.' },
 ];
 
 // This is a simplified, simulated map component.
@@ -234,15 +209,14 @@ export default function Home() {
           <CardDescription>Reestructurando el transporte para un Areco más conectado.</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-6 md:grid-cols-2">
-          <div className="space-y-4">
             <div className="flex items-start gap-4">
               <div className="bg-primary/10 text-primary p-3 rounded-full">
                 <Target className="h-6 w-6" />
               </div>
               <div>
                 <h3 className="font-semibold text-lg">Nuestra Visión</h3>
-                <p className="text-muted-foreground">
-                  Garantizar a todos los vecinos de San Antonio de Areco un servicio de transporte público accesible, inclusivo y eficiente, conectando de manera regular y frecuente las localidades de Dugan, Vagues y Villa Lía con la ciudad cabecera.
+                <p className="text-muted-foreground text-sm">
+                  Garantizar a todos los vecinos de San Antonio de Areco un servicio de transporte público accesible, inclusivo y eficiente.
                 </p>
               </div>
             </div>
@@ -252,72 +226,20 @@ export default function Home() {
               </div>
               <div>
                 <h3 className="font-semibold text-lg">Nuestra Misión</h3>
-                <p className="text-muted-foreground">
-                  Implementar un sistema de movilidad moderno, dinámico y versátil a través de esquemas de participación público-privada (PPP), ofreciendo rutas fijas, servicios a demanda y modalidades flexibles que se adapten a las necesidades de la comunidad.
+                <p className="text-muted-foreground text-sm">
+                  Implementar un sistema de movilidad moderno y flexible a través de la colaboración público-privada, ofreciendo rutas fijas y servicios a demanda.
                 </p>
               </div>
             </div>
-          </div>
-          <div>
-            <h3 className="font-semibold text-lg mb-2">Puntos Clave de la Ordenanza</h3>
-            <ul className="space-y-2 text-sm text-muted-foreground list-disc pl-5">
-              <li>Declaración de la reestructuración del transporte como prioritaria y estratégica.</li>
-              <li>Creación del Programa Municipal de Movilidad Areco (PROMOVAR).</li>
-              <li>Estructura mediante participación público-privada (PPP).</li>
-              <li>Establecimiento de frecuencias mínimas y servicios flexibles.</li>
-              <li>Reglamentación y plan piloto inicial de 6 meses.</li>
-            </ul>
-          </div>
         </CardContent>
+        <CardFooter>
+            <Button asChild variant="secondary" className='ml-auto'>
+                <Link href="/about">
+                    Conocer más <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+            </Button>
+        </CardFooter>
       </Card>
-
-      <div className="grid gap-8 md:grid-cols-2">
-        <Card className="bg-card/80 backdrop-blur-sm">
-            <CardHeader>
-                <CardTitle className="font-headline">Tabla Financiera Estimada (Mensual)</CardTitle>
-            </CardHeader>
-            <CardContent>
-                <Table>
-                    <TableHeader>
-                        <TableRow>
-                            <TableHead>Concepto</TableHead>
-                            <TableHead className="text-right">Total (ARS)</TableHead>
-                        </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                        {financialData.map((item) => (
-                        <TableRow key={item.concept}>
-                            <TableCell>{item.concept}</TableCell>
-                            <TableCell className="text-right font-mono">{item.total}</TableCell>
-                        </TableRow>
-                        ))}
-                         <TableRow className="font-bold">
-                            <TableCell>TOTAL</TableCell>
-                            <TableCell className="text-right font-mono">698,000</TableCell>
-                        </TableRow>
-                    </TableBody>
-                </Table>
-            </CardContent>
-        </Card>
-        <Card className="bg-card/80 backdrop-blur-sm">
-            <CardHeader>
-                <CardTitle className="font-headline">Cronograma de Implementación (6 meses)</CardTitle>
-            </CardHeader>
-            <CardContent>
-                <ul className="space-y-4">
-                    {implementationTimeline.map((item) => (
-                         <li key={item.month} className="flex items-start gap-4">
-                            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold">{item.month}</div>
-                            <p className="flex-1 text-sm pt-1 text-muted-foreground">{item.task}</p>
-                        </li>
-                    ))}
-                </ul>
-            </CardContent>
-        </Card>
-      </div>
-
     </div>
   );
 }
-
-    

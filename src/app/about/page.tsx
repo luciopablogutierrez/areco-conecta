@@ -1,5 +1,6 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Rocket, Target, Users, Handshake, Calendar, FileText } from 'lucide-react';
+import { Rocket, Target, Users, Handshake, Calendar, FileText, Banknote, GanttChart } from 'lucide-react';
+import { Table, TableBody, TableCell, TableHeader, TableHead, TableRow } from '@/components/ui/table';
 
 const serviceStructure = [
     {
@@ -17,7 +18,25 @@ const serviceStructure = [
         title: 'Beneficios Clave',
         description: 'Mayor frecuencia, eficiencia y cobertura. Reducción de costos para el municipio, y fomento de la inclusión social y la accesibilidad para todos los vecinos.'
     }
-]
+];
+
+const financialData = [
+    { concept: 'Pago a conductores', quantity: 3, unitCost: '150,000', total: '450,000' },
+    { concept: 'Compensación propietario', quantity: 3, unitCost: '50,000', total: '150,000' },
+    { concept: 'Servicio puerta a puerta', quantity: '1 turno diario', unitCost: '30,000', total: '30,000' },
+    { concept: 'Traslado nocturno Giles', quantity: '1 viaje diario', unitCost: '40,000', total: '40,000' },
+    { concept: 'Sistema de reservas', quantity: '-', unitCost: '8,000', total: '8,000' },
+    { concept: 'Evaluación y monitoreo', quantity: '-', unitCost: '20,000', total: '20,000' },
+];
+
+const implementationTimeline = [
+    { month: 1, task: 'Diseño del contrato PPP, definición de estándares y presupuesto.' },
+    { month: 2, task: 'Selección de combis y conductores, diseño del sistema de reservas.' },
+    { month: 3, task: 'Capacitación de choferes y prueba piloto del sistema.' },
+    { month: 4, task: 'Lanzamiento del piloto con rutas fijas y servicio puerta a puerta.' },
+    { month: 5, task: 'Ajustes del sistema según demanda y feedback de usuarios.' },
+    { month: 6, task: 'Evaluación final y decisión de ampliación.' },
+];
 
 export default function AboutPage() {
   return (
@@ -108,8 +127,51 @@ export default function AboutPage() {
           </CardContent>
         </Card>
        </div>
+
+      <div className="mx-auto grid w-full max-w-5xl gap-8 md:grid-cols-2">
+        <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2"><Banknote />Tabla Financiera Estimada (Mensual)</CardTitle>
+            </CardHeader>
+            <CardContent>
+                <Table>
+                    <TableHeader>
+                        <TableRow>
+                            <TableHead>Concepto</TableHead>
+                            <TableHead className="text-right">Total (ARS)</TableHead>
+                        </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                        {financialData.map((item) => (
+                        <TableRow key={item.concept}>
+                            <TableCell>{item.concept}</TableCell>
+                            <TableCell className="text-right font-mono">{item.total}</TableCell>
+                        </TableRow>
+                        ))}
+                         <TableRow className="font-bold">
+                            <TableCell>TOTAL</TableCell>
+                            <TableCell className="text-right font-mono">698,000</TableCell>
+                        </TableRow>
+                    </TableBody>
+                </Table>
+            </CardContent>
+        </Card>
+        <Card>
+            <CardHeader>
+                <CardTitle className="flex items-center gap-2"><GanttChart />Cronograma de Implementación (6 meses)</CardTitle>
+            </CardHeader>
+            <CardContent>
+                <ul className="space-y-4">
+                    {implementationTimeline.map((item) => (
+                         <li key={item.month} className="flex items-start gap-4">
+                            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold">{item.month}</div>
+                            <p className="flex-1 text-sm pt-1 text-muted-foreground">{item.task}</p>
+                        </li>
+                    ))}
+                </ul>
+            </CardContent>
+        </Card>
+      </div>
     </main>
   );
 }
-
-    
