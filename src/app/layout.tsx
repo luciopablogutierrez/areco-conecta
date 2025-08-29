@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/sidebar';
 import { AppHeader } from '@/components/app-header';
 import { AppSidebar } from '@/components/app-sidebar';
+import ProductTour from '@/components/product-tour';
 
 export const metadata: Metadata = {
   title: 'Areco Conecta',
@@ -34,6 +35,7 @@ export default function RootLayout({
       </head>
       <body className={cn('font-body antialiased', 'dark')}>
         <SidebarProvider>
+          <ProductTour />
           <Sidebar>
             <SidebarContent>
               <AppSidebar />

@@ -22,26 +22,31 @@ const links = [
     href: '/',
     label: 'Dashboard',
     icon: <LayoutDashboard />,
+    id: 'tour-sidebar-dashboard'
   },
   {
     href: '/schedule',
     label: 'Programar Viaje',
     icon: <CalendarPlus />,
+    id: 'tour-sidebar-schedule'
   },
   {
     href: '/suggestions',
     label: 'Sugerencias IA',
     icon: <Sparkles />,
+    id: 'tour-sidebar-suggestions'
   },
     {
     href: '/about',
     label: 'Sobre PROMOVAR',
     icon: <Info />,
+    id: 'tour-sidebar-about'
   },
   {
     href: '/feedback',
     label: 'Comentarios',
     icon: <MessageSquare />,
+    id: 'tour-sidebar-feedback'
   },
 ];
 
@@ -52,7 +57,7 @@ export function AppSidebar() {
   return (
     <>
       <SidebarHeader className="my-2">
-        <div className="flex items-center gap-2 justify-center">
+        <div id="tour-sidebar-header" className="flex items-center gap-2 justify-center">
           <Bus className="h-8 w-8 text-primary" />
           {state === 'expanded' && (
             <h1 className="text-2xl font-bold text-primary-foreground font-headline">
@@ -63,7 +68,7 @@ export function AppSidebar() {
       </SidebarHeader>
       <SidebarMenu className="px-4">
         {links.map((link) => (
-          <SidebarMenuItem key={link.href}>
+          <SidebarMenuItem key={link.href} id={link.id}>
             <Link href={link.href} passHref legacyBehavior>
               <SidebarMenuButton
                 isActive={pathname === link.href}

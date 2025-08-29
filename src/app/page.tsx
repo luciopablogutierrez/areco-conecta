@@ -87,7 +87,7 @@ export default function Home() {
   return (
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
       <div className="flex items-center justify-between space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight text-foreground font-headline">
+        <h1 id="tour-welcome" className="text-3xl font-bold tracking-tight text-foreground font-headline">
           Bienvenido a Areco Conecta
         </h1>
       </div>
@@ -96,7 +96,7 @@ export default function Home() {
       </p>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <Card className="bg-card/80 backdrop-blur-sm">
+        <Card id="tour-schedule" className="bg-card/80 backdrop-blur-sm">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
               Programar Viaje
@@ -112,7 +112,7 @@ export default function Home() {
             </Button>
           </CardContent>
         </Card>
-        <Card className="bg-card/80 backdrop-blur-sm">
+        <Card id="tour-suggestions" className="bg-card/80 backdrop-blur-sm">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
               Sugerencias con IA
@@ -128,7 +128,7 @@ export default function Home() {
             </Button>
           </CardContent>
         </Card>
-        <Card className="bg-card/80 backdrop-blur-sm">
+        <Card id="tour-feedback" className="bg-card/80 backdrop-blur-sm">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
               Enviar Comentarios
