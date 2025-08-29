@@ -41,11 +41,11 @@ const implementationTimeline = [
 ];
 
 const galleryImages = [
-    { src: 'https://picsum.photos/600/400', alt: 'Nuevo minibús del servicio Areco Conecta', hint: 'modern minibus' },
-    { src: 'https://picsum.photos/600/400', alt: 'Paisaje rural de San Antonio de Areco', hint: 'rural landscape' },
-    { src: 'https://picsum.photos/600/400', alt: 'Vecinos utilizando el nuevo transporte', hint: 'happy passengers' },
-    { src: 'https://picsum.photos/600/400', alt: 'Conductor amable del servicio', hint: 'friendly driver' },
-    { src: 'https://picsum.photos/600/400', alt: 'Aplicación móvil de Areco Conecta en un teléfono', hint: 'mobile app screen' },
+    { src: 'https://picsum.photos/600/400', alt: 'Moderno minibús en un camino rural', hint: 'modern minibus' },
+    { src: 'https://picsum.photos/600/400', alt: 'Paisaje de campo argentino', hint: 'rural landscape' },
+    { src: 'https://picsum.photos/600/400', alt: 'Camino de tierra en el campo', hint: 'country road' },
+    { src: 'https://picsum.photos/600/400', alt: 'Auto antiguo en un entorno rural', hint: 'vintage car' },
+    { src: 'https://picsum.photos/600/400', alt: 'Aplicación móvil de Areco Conecta en un teléfono', hint: 'mobile app' },
 ];
 
 
