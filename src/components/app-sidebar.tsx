@@ -13,6 +13,7 @@ import {
   Sparkles,
   MessageSquare,
   Info,
+  Newspaper,
 } from 'lucide-react';
 import Link from 'next/link';
 import { useSidebar } from '@/hooks/use-sidebar-context-only';
@@ -36,7 +37,13 @@ const links = [
     icon: <Sparkles />,
     id: 'tour-sidebar-suggestions'
   },
-    {
+  {
+    href: '/news',
+    label: 'Noticias',
+    icon: <Newspaper />,
+    id: 'tour-sidebar-news'
+  },
+  {
     href: '/about',
     label: 'Sobre PROMOVAR',
     icon: <Info />,

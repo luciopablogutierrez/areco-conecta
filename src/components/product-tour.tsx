@@ -21,6 +21,10 @@ const steps = [
     content: 'Usa nuestro asistente de IA para obtener sugerencias de rutas optimizadas.',
   },
   {
+    target: '#tour-sidebar-news',
+    content: 'Consulta las últimas noticias y anuncios sobre el servicio de transporte.',
+  },
+  {
     target: '#tour-sidebar-about',
     content: 'Conoce más sobre el programa PROMOVAR, su visión y objetivos.',
   },
