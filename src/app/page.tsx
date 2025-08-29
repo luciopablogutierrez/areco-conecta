@@ -44,27 +44,6 @@ const routes = [
   },
 ];
 
-const liveRides = [
-  {
-    destination: 'Vagues',
-    time: 'En 15 min',
-    status: 'En Camino',
-    statusColor: 'text-green-400',
-  },
-  {
-    destination: 'Villa Lía',
-    time: '14:30',
-    status: 'Confirmado',
-    statusColor: 'text-blue-400',
-  },
-  {
-    destination: 'Dugan',
-    time: '16:00',
-    status: 'Programado',
-    statusColor: 'text-yellow-400',
-  }
-];
-
 const financialData = [
     { concept: 'Pago a conductores', quantity: 3, unitCost: '150,000', total: '450,000' },
     { concept: 'Compensación propietario', quantity: 3, unitCost: '50,000', total: '150,000' },
@@ -82,6 +61,67 @@ const implementationTimeline = [
     { month: 5, task: 'Ajustes del sistema según demanda y feedback de usuarios.' },
     { month: 6, task: 'Evaluación final y decisión de ampliación.' },
 ];
+
+// This is a simplified, simulated map component.
+// In a real application, you would use a library like Leaflet or Google Maps.
+function SimulatedMap() {
+    // Positions are percentages for flexible layout
+  const locations = [
+    { name: 'S. A. de Areco', pos: { top: '50%', left: '40%' } },
+    { name: 'Vagues', pos: { top: '25%', left: '60%' } },
+    { name: 'Dugan', pos: { top: '75%', left: '25%' } },
+    { name: 'Villa Lía', pos: { top: '65%', left: '75%' } },
+  ];
+
+  const buses = [
+    { name: 'Bus 1', pos: { top: '38%', left: '50%' } },
+    { name: 'Bus 2', pos: { top: '68%', left: '50%' } },
+    { name: 'Bus 3', pos: { top: '55%', left: '30%' } },
+  ]
+
+  return (
+    <Card className="bg-card/80 backdrop-blur-sm h-full">
+        <CardHeader>
+            <CardTitle className="font-headline">Mapa de Rutas en Vivo</CardTitle>
+             <CardDescription>Ubicación simulada de los vehículos.</CardDescription>
+        </CardHeader>
+        <CardContent>
+            <div className="relative w-full h-80 bg-muted/50 rounded-lg overflow-hidden border">
+                 {/* This is a decorative background map image */}
+                <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" className="absolute inset-0">
+                    <defs>
+                        <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="hsl(var(--border))" strokeWidth="0.5"/>
+                        </pattern>
+                    </defs>
+                    <rect width="100%" height="100%" fill="url(#grid)" />
+                     {/* Simulated routes */}
+                    <path d="M 80 100 L 120 50" stroke="hsl(var(--primary) / 0.3)" strokeWidth="2" strokeDasharray="4 4" />
+                    <path d="M 80 100 L 50 150" stroke="hsl(var(--primary) / 0.3)" strokeWidth="2" strokeDasharray="4 4" />
+                    <path d="M 80 100 L 150 130" stroke="hsl(var(--primary) / 0.3)" strokeWidth="2" strokeDasharray="4 4" />
+                </svg>
+
+
+                {locations.map(loc => (
+                    <div key={loc.name} style={loc.pos} className="absolute transform -translate-x-1/2 -translate-y-1/2 text-center">
+                        <MapPin className="h-5 w-5 text-foreground/80 mx-auto" />
+                        <span className="text-xs font-semibold text-foreground bg-background/50 px-1 rounded">{loc.name}</span>
+                    </div>
+                ))}
+
+                 {buses.map((bus, index) => (
+                    <div key={bus.name} style={bus.pos} className="absolute transform -translate-x-1/2 -translate-y-1/2 animate-pulse">
+                       <div className="relative">
+                         <Bus className={`h-6 w-6 text-primary drop-shadow-lg`} />
+                         <div className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-green-400 rounded-full border-2 border-background"></div>
+                       </div>
+                    </div>
+                ))}
+            </div>
+        </CardContent>
+    </Card>
+  );
+}
 
 export default function Home() {
   return (
@@ -184,35 +224,8 @@ export default function Home() {
             ))}
           </CardContent>
         </Card>
-
-        <Card className="bg-card/80 backdrop-blur-sm">
-          <CardHeader>
-            <CardTitle className="font-headline">Estado de Viajes en Vivo</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-6">
-            {liveRides.map((ride, index) => (
-              <div key={index} className="flex items-start space-x-4">
-                <div className="bg-secondary rounded-full p-3">
-                  <MapPin className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <p className="font-semibold">{ride.destination}</p>
-                    <span
-                      className={`text-xs font-bold ${ride.statusColor}`}
-                    >
-                      ● {ride.status}
-                    </span>
-                  </div>
-                  <div className="flex items-center text-sm text-muted-foreground">
-                    <Clock className="mr-2 h-4 w-4" />
-                    <span>{ride.time}</span>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </CardContent>
-        </Card>
+        
+        <SimulatedMap />
       </div>
 
        <Card className="bg-card/80 backdrop-blur-sm">
