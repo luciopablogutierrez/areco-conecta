@@ -60,7 +60,7 @@ export function AppSidebar() {
         <div id="tour-sidebar-header" className="flex items-center gap-2 justify-center">
           <Bus className="h-8 w-8 text-primary" />
           {state === 'expanded' && (
-            <h1 className="text-2xl font-bold text-primary-foreground font-headline">
+            <h1 className="text-2xl font-bold text-foreground font-headline">
               Areco Conecta
             </h1>
           )}
@@ -84,5 +84,3 @@ export function AppSidebar() {
     </>
   );
 }
-
-    
