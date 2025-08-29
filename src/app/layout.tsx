@@ -11,6 +11,7 @@ import {
 import { AppHeader } from '@/components/app-header';
 import { AppSidebar } from '@/components/app-sidebar';
 import ProductTour from '@/components/product-tour';
+import { Chatbot } from '@/components/chatbot';
 
 export const metadata: Metadata = {
   title: 'Areco Conecta',
@@ -44,6 +45,7 @@ export default function RootLayout({
           <SidebarInset>
             <AppHeader />
             {children}
+            <Chatbot />
           </SidebarInset>
         </SidebarProvider>
         <Toaster />
