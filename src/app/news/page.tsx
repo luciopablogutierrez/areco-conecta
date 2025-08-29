@@ -1,36 +1,11 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Newspaper, Calendar as CalendarIcon, User } from 'lucide-react';
 import Image from 'next/image';
+import { getAllNews } from '@/services/news-service';
 
-const newsArticles = [
-    {
-        title: '¡Gran lanzamiento de Areco Conecta!',
-        date: '25 de Agosto, 2024',
-        author: 'Prensa Municipal',
-        image: 'https://picsum.photos/600/400',
-        imageHint: 'celebration launch',
-        excerpt: 'El nuevo sistema de transporte PROMOVAR se lanza oficialmente, conectando nuestras localidades como nunca antes. Descubra las nuevas rutas, horarios y cómo la tecnología está mejorando la movilidad en San Antonio de Areco.'
-    },
-    {
-        title: 'Ajustes de Horarios a partir de Septiembre',
-        date: '20 de Agosto, 2024',
-        author: 'Equipo de Operaciones',
-        image: 'https://picsum.photos/600/400',
-        imageHint: 'clock schedule',
-        excerpt: 'En respuesta a los comentarios de la comunidad, hemos ajustado las frecuencias en la ruta de Vagues para servir mejor a nuestros pasajeros. Los nuevos horarios entrarán en vigencia el 1 de Septiembre.'
-    },
-    {
-        title: 'La App Móvil ya está disponible para Android y iOS',
-        date: '15 de Agosto, 2024',
-        author: 'Desarrollo de App',
-        image: 'https://picsum.photos/600/400',
-        imageHint: 'mobile app',
-        excerpt: 'Descargue la nueva aplicación "Areco Conecta" para planificar sus viajes, recibir sugerencias de IA y reservar su asiento bajo demanda. ¡La movilidad inteligente en la palma de su mano!'
-    },
-];
+export default async function NewsPage() {
+  const newsArticles = await getAllNews();
 
-
-export default function NewsPage() {
   return (
     <main className="flex flex-1 flex-col gap-8 p-4 md:p-8">
       <div className="mx-auto grid w-full max-w-5xl gap-2">
@@ -51,9 +26,8 @@ export default function NewsPage() {
                         <Image 
                             src={article.image}
                             alt={article.title}
-                            layout="fill"
-                            objectFit="cover"
-                            className="rounded-t-lg"
+                            fill
+                            className="rounded-t-lg object-cover"
                             data-ai-hint={article.imageHint}
                         />
                     </div>

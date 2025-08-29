@@ -5,10 +5,11 @@
  *
  * - chat - Una función que responde a las preguntas del usuario sobre el sistema de transporte.
  * - ChatInput - El tipo de entrada para la función de chat.
- * - ChatOutput - El tipo de retorno para la función de chat.
+ * - ChatOutput - El tipo de retorno para lafunción de chat.
  */
 
 import {ai} from '@/ai/genkit';
+import {searchNews} from '@/services/news-service';
 import {z} from 'genkit';
 
 const ChatInputSchema = z.object({
@@ -28,6 +29,8 @@ export async function chat(
 }
 
 const systemPrompt = `Eres un amigable y servicial asistente de IA para la aplicación "Areco Conecta", el sistema de transporte público de San Antonio de Areco. Tu objetivo es responder las preguntas de los usuarios de manera clara y concisa.
+
+Si el usuario pregunta por novedades, anuncios o actualizaciones, utiliza la herramienta 'searchNews' para encontrar información relevante en las noticias antes de responder. Basa tu respuesta en los resultados de la herramienta.
 
 Aquí tienes información clave sobre el sistema para basar tus respuestas. Si no sabes la respuesta o no está en la información proporcionada, indica amablemente que no tienes esa información y sugiere contactar al soporte telefónico (0800-123-ARECO).
 
@@ -56,6 +59,22 @@ Aquí tienes información clave sobre el sistema para basar tus respuestas. Si n
 
 Evita inventar información. Sé breve y directo en tus respuestas.`;
 
+const newsSearchTool = ai.defineTool(
+  {
+    name: 'searchNews',
+    description: 'Busca en los artículos de noticias y anuncios del sistema de transporte para encontrar información sobre un tema específico.',
+    inputSchema: z.object({ query: z.string().describe('El tema a buscar en las noticias.') }),
+    outputSchema: z.array(z.object({
+        title: z.string(),
+        date: z.string(),
+        excerpt: z.string(),
+    })),
+  },
+  async (input) => {
+    return searchNews(input.query);
+  }
+);
+
 
 const chatFlow = ai.defineFlow(
   {
@@ -67,6 +86,7 @@ const chatFlow = ai.defineFlow(
     const {output} = await ai.generate({
       prompt: input.question,
       system: systemPrompt,
+      tools: [newsSearchTool],
       output: {
           schema: ChatOutputSchema
       }
