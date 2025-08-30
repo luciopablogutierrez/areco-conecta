@@ -21,7 +21,7 @@ const routes = [
     icon: <Bus className="h-8 w-8 text-primary" />,
   },
   {
-    name: 'Dugan',
+    name: 'Duggan',
     frequency: '4 Frecuencias Diarias',
     icon: <Bus className="h-8 w-8 text-primary" />,
   },
@@ -43,8 +43,8 @@ function SimulatedMap() {
     // Positions are percentages for flexible layout
   const locations = [
     { name: 'S. A. de Areco', pos: { top: '50%', left: '40%' } },
-    { name: 'Vagues', pos: { top: '25%', left: '60%' } },
-    { name: 'Dugan', pos: { top: '75%', left: '25%' } },
+    { name: 'Duggan', pos: { top: '25%', left: '60%' } },
+    { name: 'Vagues', pos: { top: '75%', left: '25%' } },
     { name: 'Villa Lía', pos: { top: '65%', left: '75%' } },
   ];
 

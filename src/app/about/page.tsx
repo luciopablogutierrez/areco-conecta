@@ -13,7 +13,7 @@ const serviceStructure = [
     {
         icon: <Rocket className="h-8 w-8 text-primary" />,
         title: 'Modelo Operativo',
-        description: 'Se establecen rutas fijas y regulares hacia Villalía, Dugan y Vagues, con 4 a 6 viajes diarios. Además, se ofrece un servicio bajo demanda en horas valle, gestionado por app o teléfono.'
+        description: 'Se establecen rutas fijas y regulares hacia Villalía, Duggan y Vagues, con 4 a 6 viajes diarios. Además, se ofrece un servicio bajo demanda en horas valle, gestionado por app o teléfono.'
     },
     {
         icon: <Users className="h-8 w-8 text-primary" />,
@@ -73,7 +73,7 @@ export default function AboutPage() {
               <div>
                 <h3 className="font-semibold text-lg">Nuestra Visión</h3>
                 <p className="text-muted-foreground">
-                  Garantizar a todos los vecinos de San Antonio de Areco un servicio de transporte público accesible, inclusivo y eficiente, que conecte de manera regular y frecuente las localidades de Dugan, Vagues y Villa Lía con la ciudad cabecera, constituyendo un derecho básico y un servicio esencial para la comunidad.
+                  Garantizar a todos los vecinos de San Antonio de Areco un servicio de transporte público accesible, inclusivo y eficiente, que conecte de manera regular y frecuente las localidades de Duggan, Vagues y Villa Lía con la ciudad cabecera, constituyendo un derecho básico y un servicio esencial para la comunidad.
                 </p>
               </div>
             </div>
@@ -160,7 +160,7 @@ export default function AboutPage() {
             </div>
              <div className="flex items-start gap-4">
                 <FileText className="h-5 w-5 text-primary mt-1" />
-                <p><span className="font-bold">Artículo 4:</span> Establece frecuencias mínimas: Vagues (6 diarias), Dugan y Villa Lía (4 diarias), y servicio nocturno a Giles.</p>
+                <p><span className="font-bold">Artículo 4:</span> Establece frecuencias mínimas: Vagues (6 diarias), Duggan y Villa Lía (4 diarias), y servicio nocturno a Giles.</p>
             </div>
              <div className="flex items-start gap-4">
                 <Calendar className="h-5 w-5 text-primary mt-1" />

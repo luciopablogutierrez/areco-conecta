@@ -31,7 +31,7 @@ import { format } from 'date-fns';
 import { useToast } from '@/hooks/use-toast';
 import { Input } from './ui/input';
 
-const locations = ['San Antonio de Areco', 'Vagues', 'Dugan', 'Villa Lía'];
+const locations = ['San Antonio de Areco', 'Vagues', 'Duggan', 'Villa Lía'];
 
 const scheduleFormSchema = z.object({
   origin: z.string({ required_error: 'Por favor seleccione un origen.' }),

@@ -38,12 +38,12 @@ Aquí tienes información clave sobre el sistema para basar tus respuestas. Si n
 
 - **Rutas y Frecuencias:**
   - Vagues: 6 frecuencias diarias.
-  - Dugan: 4 frecuencias diarias.
+  - Duggan: 4 frecuencias diarias.
   - Villa Lía: 4 frecuencias diarias.
   - Servicio nocturno a Giles: 1 frecuencia diaria.
 
 - **Modelo Operativo:**
-  - Rutas fijas y regulares a Villalía, Dugan y Vagues.
+  - Rutas fijas y regulares a Villalía, Duggan y Vagues.
   - Servicio bajo demanda ("puerta a puerta") en horas de menor afluencia, que se puede gestionar por la app o por teléfono.
 
 - **Reservas:**
