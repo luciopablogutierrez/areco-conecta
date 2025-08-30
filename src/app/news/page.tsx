@@ -48,9 +48,6 @@ export default async function NewsPage() {
                 <CardContent className="flex-grow">
                     <p className="text-sm text-muted-foreground">{article.excerpt}</p>
                 </CardContent>
-                 <CardFooter>
-                    <a href="#" className="text-sm font-semibold text-primary hover:underline">Leer más</a>
-                </CardFooter>
             </Card>
         ))}
       </div>

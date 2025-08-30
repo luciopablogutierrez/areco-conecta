@@ -1,17 +1,17 @@
 import type { Metadata } from 'next';
+import { PT_Sans } from 'next/font/google';
 import './globals.css';
 import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarInset,
-  SidebarProvider,
-} from '@/components/ui/sidebar';
-import { AppHeader } from '@/components/app-header';
-import { AppSidebar } from '@/components/app-sidebar';
-import ProductTour from '@/components/product-tour';
-import { Chatbot } from '@/components/chatbot';
+import ClientLayout from '@/components/client-layout';
+
+const ptSans = PT_Sans({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  style: ['normal', 'italic'],
+  display: 'swap',
+  variable: '--font-sans',
+});
 
 export const metadata: Metadata = {
   title: 'Areco Conecta',
@@ -26,28 +26,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className={cn('font-body antialiased')}>
-        <SidebarProvider>
-          <ProductTour />
-          <Sidebar>
-            <SidebarContent>
-              <AppSidebar />
-            </SidebarContent>
-          </Sidebar>
-          <SidebarInset>
-            <AppHeader />
-            {children}
-            <Chatbot />
-          </SidebarInset>
-        </SidebarProvider>
+      <body className={cn('font-sans antialiased', ptSans.variable)}>
+        <ClientLayout>{children}</ClientLayout>
         <Toaster />
       </body>
     </html>

@@ -92,55 +92,58 @@ export default function AboutPage() {
         </Card>
       </div>
 
-      <div className="mx-auto grid w-full max-w-5xl gap-2">
-        <h2 className="text-2xl font-semibold font-headline">Estructuración del Servicio Propuesto</h2>
-        <p className="text-muted-foreground">
-         Un modelo innovador basado en la colaboración y la eficiencia.
-        </p>
+       <div className="mx-auto grid w-full max-w-5xl gap-4">
+        <Card>
+            <CardHeader>
+                <CardTitle>Estructuración del Servicio Propuesto</CardTitle>
+                <CardDescription>Un modelo innovador basado en la colaboración y la eficiencia.</CardDescription>
+            </CardHeader>
+            <CardContent className="grid gap-4 md:grid-cols-3">
+                {serviceStructure.map((item) => (
+                    <Card key={item.title}>
+                        <CardHeader className="items-center text-center">
+                            {item.icon}
+                            <CardTitle className='pt-2 text-xl'>{item.title}</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <p className="text-sm text-muted-foreground text-center">{item.description}</p>
+                        </CardContent>
+                    </Card>
+                ))}
+            </CardContent>
+        </Card>
       </div>
 
-       <div className="mx-auto w-full max-w-5xl grid gap-4 md:grid-cols-3">
-        {serviceStructure.map((item) => (
-            <Card key={item.title}>
-                <CardHeader className="items-center text-center">
-                    {item.icon}
-                    <CardTitle className='pt-2'>{item.title}</CardTitle>
+       <div className="mx-auto grid w-full max-w-5xl gap-4">
+            <Card>
+                <CardHeader>
+                    <CardTitle className="flex items-center gap-2"><Camera /> Galería de Imágenes</CardTitle>
+                    <CardDescription>Una mirada al nuevo servicio y su impacto en la comunidad.</CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <p className="text-sm text-muted-foreground text-center">{item.description}</p>
+                    <Carousel className="w-full" opts={{ loop: true }}>
+                        <CarouselContent>
+                            {galleryImages.map((image, index) => (
+                            <CarouselItem key={index}>
+                                <Card>
+                                <CardContent className="relative aspect-video p-0">
+                                    <Image 
+                                        src={`${image.src}?${index}`}
+                                        alt={image.alt}
+                                        fill
+                                        className="rounded-lg object-cover"
+                                        data-ai-hint={image.hint}
+                                    />
+                                </CardContent>
+                                </Card>
+                            </CarouselItem>
+                            ))}
+                        </CarouselContent>
+                        <CarouselPrevious className="absolute left-4 top-1/2 -translate-y-1/2" />
+                        <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2" />
+                    </Carousel>
                 </CardContent>
             </Card>
-        ))}
-      </div>
-
-       <div className="mx-auto grid w-full max-w-5xl gap-2 mt-4">
-        <h2 className="text-2xl font-semibold font-headline flex items-center gap-2"><Camera /> Galería de Imágenes</h2>
-        <p className="text-muted-foreground">
-         Una mirada al nuevo servicio y su impacto en la comunidad.
-        </p>
-      </div>
-      <div className="mx-auto w-full max-w-5xl">
-        <Carousel className="w-full" opts={{ loop: true }}>
-          <CarouselContent>
-            {galleryImages.map((image, index) => (
-              <CarouselItem key={index}>
-                <Card>
-                  <CardContent className="relative aspect-video p-0">
-                    <Image 
-                        src={`${image.src}?${index}`}
-                        alt={image.alt}
-                        fill
-                        className="rounded-lg object-cover"
-                        data-ai-hint={image.hint}
-                    />
-                  </CardContent>
-                </Card>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-          <CarouselPrevious className="absolute left-4 top-1/2 -translate-y-1/2" />
-          <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2" />
-        </Carousel>
       </div>
 
 

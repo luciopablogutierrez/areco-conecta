@@ -76,7 +76,7 @@ export function AppSidebar() {
       <SidebarMenu className="px-4">
         {links.map((link) => (
           <SidebarMenuItem key={link.href} id={link.id}>
-            <Link href={link.href} passHref legacyBehavior>
+            <Link href={link.href} legacyBehavior={false}>
               <SidebarMenuButton
                 isActive={pathname === link.href}
                 tooltip={{ children: link.label }}

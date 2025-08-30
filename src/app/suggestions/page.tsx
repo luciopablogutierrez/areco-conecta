@@ -19,7 +19,7 @@ export default function SuggestionsPage() {
           <CardHeader>
             <CardTitle>Optimice su Viaje</CardTitle>
             <CardDescription>
-              Proporcione su historial de viajes y la disponibilidad del servicio para recibir sugerencias personalizadas.
+              Use nuestro asistente para recibir sugerencias personalizadas basadas en datos de ejemplo.
             </CardDescription>
           </CardHeader>
           <CardContent>

@@ -43,8 +43,8 @@ function SimulatedMap() {
     // Positions are percentages for flexible layout
   const locations = [
     { name: 'S. A. de Areco', pos: { top: '50%', left: '40%' } },
-    { name: 'Duggan', pos: { top: '25%', left: '60%' } },
     { name: 'Vagues', pos: { top: '75%', left: '25%' } },
+    { name: 'Duggan', pos: { top: '25%', left: '60%' } },
     { name: 'Villa Lía', pos: { top: '65%', left: '75%' } },
   ];
 
@@ -57,8 +57,8 @@ function SimulatedMap() {
   return (
     <Card className="bg-card/80 backdrop-blur-sm h-full">
         <CardHeader>
-            <CardTitle className="font-headline">Mapa de Rutas en Vivo</CardTitle>
-             <CardDescription>Ubicación simulada de los vehículos.</CardDescription>
+            <CardTitle className="font-headline">Mapa de Rutas (Simulación)</CardTitle>
+             <CardDescription>Ubicación simulada de los vehículos en tiempo real.</CardDescription>
         </CardHeader>
         <CardContent>
             <div className="relative w-full h-80 bg-muted/50 rounded-lg overflow-hidden border">
@@ -178,7 +178,8 @@ export default function Home() {
        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
         <Card className="lg:col-span-2 bg-card/80 backdrop-blur-sm">
           <CardHeader>
-            <CardTitle className="font-headline">Rutas Disponibles</CardTitle>
+            <CardTitle className="font-headline">Rutas y Frecuencias</CardTitle>
+            <CardDescription>Horarios y destinos principales del servicio.</CardDescription>
           </CardHeader>
           <CardContent className="grid gap-6 sm:grid-cols-2">
             {routes.map((route) => (
